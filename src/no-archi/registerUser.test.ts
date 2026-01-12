@@ -9,19 +9,19 @@ describe("registerUser (No Archi)", () => {
     jest.clearAllMocks();
   });
 
-  it("should fail if age is under 18", async () => {
+  test("should fail if age is under 18", async () => {
     await expect(
       registerUser({ email: "test@example.com", age: 17, name: "John" })
     ).rejects.toThrow("User must be at least 18 years old");
   });
 
-  it("should fail if email is invalid", async () => {
+  test("should fail if email is invalid", async () => {
     await expect(
       registerUser({ email: "invalid-email", age: 20, name: "John" })
     ).rejects.toThrow("Invalid email format");
   });
 
-  it("should fail if user already exists", async () => {
+  test("should fail if user already exists", async () => {
     mockedFs.existsSync.mockReturnValue(true);
     mockedFs.readFile.mockResolvedValue(
       JSON.stringify([{ email: "test@example.com" }])
@@ -32,7 +32,7 @@ describe("registerUser (No Archi)", () => {
     ).rejects.toThrow("User already exists");
   });
 
-  it("should save user and log welcome message if valid", async () => {
+  test("should save user and log welcome message if valid", async () => {
     mockedFs.existsSync.mockReturnValue(false);
     mockedFs.writeFile.mockResolvedValue(undefined);
     const consoleSpy = jest.spyOn(console, "log").mockImplementation();
