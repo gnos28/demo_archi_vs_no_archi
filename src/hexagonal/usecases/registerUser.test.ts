@@ -10,7 +10,7 @@ describe("registerUser (Hexagonal)", () => {
     ...overrides,
   });
 
-  it("should fail if age is under 18", async () => {
+  test("should fail if age is under 18", async () => {
     const adapter = createMockAdapter();
     const usecase = registerUser(adapter);
 
@@ -19,7 +19,7 @@ describe("registerUser (Hexagonal)", () => {
     ).rejects.toThrow("User must be at least 18 years old");
   });
 
-  it("should fail if user already exists", async () => {
+  test("should fail if user already exists", async () => {
     const adapter = createMockAdapter({
       findUserByEmail: jest.fn().mockResolvedValue({ email: "test@example.com" } as User),
     });
@@ -30,7 +30,7 @@ describe("registerUser (Hexagonal)", () => {
     ).rejects.toThrow("User already exists");
   });
 
-  it("should save user and log welcome message if valid", async () => {
+  test("should save user and log welcome message if valid", async () => {
     const adapter = createMockAdapter();
     const usecase = registerUser(adapter);
 
